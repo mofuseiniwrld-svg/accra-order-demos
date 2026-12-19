@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F0">
-<title>Taches Restaurant-Local food & Bar — Jungle Avenue | Demo order page</title>
+<title>Taches Restaurant Local Food & Bar — Jungle Avenue | Demo order page</title>
 <meta name="description" content="Demo order page for a restaurant in Jungle Avenue, Accra. Sample menu, sample prices. Built by Shuttlewright.">
 <meta name="robots" content="noindex">
 <style>
@@ -125,14 +125,14 @@
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>Order page for Taches Restaurant-Local food & Bar.</b> Items and prices taken from your own menu board. Photos from your public Google listing. Send a test order and it comes straight to your WhatsApp.</div>
+<div class="demo-bar"><b>Order page for Taches Restaurant Local Food & Bar.</b> Items and prices taken from your own menu board. Photos from your public Google listing. Send a test order and it comes straight to your WhatsApp.</div>
 
 <header class="top">
   <div class="wrap top-row">
     <div class="brand">
       <div class="mark">TR</div>
       <div style="min-width:0">
-        <h1>Taches Restaurant-Local food & Bar</h1>
+        <h1>Taches Restaurant Local Food & Bar</h1>
         <p>Jungle Avenue, Accra · <span class="status"><i></i>Open today 11:00 - 22:00</span></p>
       </div>
     </div>
@@ -340,7 +340,7 @@
       <dt>Address</dt><dd>Jungle Avenue, Accra</dd>
       <dt>Hours</dt><dd>Ask us / set your hours here</dd>
       <dt>Payment</dt><dd>MoMo or cash</dd>
-      <dt>Contact</dt><dd>+233 50 291 1423</dd>
+      <dt>Contact</dt><dd>+233 55 329 7129</dd>
     </dl>
   </div>
 </main>
@@ -391,7 +391,7 @@
 
 <script>
 const ITEMS = [{"id": "banku--tilapia", "name": "Banku & Tilapia", "price": 150}, {"id": "waakye-with-goat--wele", "name": "Waakye with Goat & Wele", "price": 100}, {"id": "jollof--goat", "name": "Jollof & Goat", "price": 100}, {"id": "achke--tilapia", "name": "Achke & Tilapia", "price": 120}, {"id": "egusi-with-eba", "name": "Egusi with Eba", "price": 80}, {"id": "abobitadzi--akple", "name": "Abobitadzi & Akple", "price": 60}, {"id": "sea-food-platter", "name": "Sea Food Platter", "price": 250}, {"id": "spaghetti", "name": "Spaghetti", "price": 80}, {"id": "apple-with-ademe", "name": "Apple with Ademe", "price": 20}];
-const SHOP_WHATSAPP = "233 50 291 1423";  // e.g. "233201234567" — fills the order straight to the business
+const SHOP_WHATSAPP = "233553297129";  // e.g. "233201234567" — fills the order straight to the business
 const MODE = "order";
 const cart = {};
 
@@ -468,7 +468,7 @@ document.getElementById("sendBtn").onclick = ()=>{
   const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
   const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
   const when = document.getElementById("when") ? document.getElementById("when").value : "";
-  let msg = `Hello Taches Restaurant-Local food & Bar, I would like to ${MODE === "booking" ? "book" : "order"}:\n\n` + lines.join("\n");
+  let msg = `Hello Taches Restaurant Local Food & Bar, I would like to ${MODE === "booking" ? "book" : "order"}:\n\n` + lines.join("\n");
   if(MODE === "order"){
     msg += `\n\nSubtotal: ${money(total)}`;
     if(isDelivery()) msg += `\nDelivery: ${money(delivery)}\nTotal: ${money(total + delivery)}\nI would like delivery.`;
@@ -477,7 +477,7 @@ document.getElementById("sendBtn").onclick = ()=>{
     msg += `\n\nTotal: ${money(total)}`;
     if(when) msg += `\nPreferred day and time: ${when}`;
   }
-  if(name) msg += `\nName: Taches Restaurant-Local food & Bar`;
+  if(name) msg += `\nName: Taches Restaurant Local Food & Bar`;
   if(note) msg += `\nNote: ${note}`;
   msg += `\n\n(Sent from the demo page)`;
   const url = SHOP_WHATSAPP
