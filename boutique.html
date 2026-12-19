@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>Sample Boutique — Osu | Demo order page</title>
+<meta name="description" content="Demo order page for a clothing boutique in Osu, Accra. Sample menu, sample prices. Built by Pillar Fabric.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#FAF9F6; --card:#FFFFFF; --ink:#14110F; --muted:#6F6A62; --line:#E7E2D8;
+    --accent:#1F3D2B; --accent-ink:#FFFFFF; --soft:#EEF1EA;
+    --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px -12px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.45; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit}
+  .demo-bar{
+    background:#14110F; color:#F6F1E7; font-size:12.5px; line-height:1.35;
+    padding:9px 16px; text-align:center; letter-spacing:.01em;
+  }
+  .demo-bar b{font-weight:600}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+  .top-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-weight:700;font-size:17px;flex:0 0 auto}
+  .brand h1{font-size:16.5px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#166534;font-weight:600}
+  .status i{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block}
+  .top-cta{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);
+    text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 14px;border-radius:999px;border:0;cursor:pointer;flex:0 0 auto}
+  .hero{padding:26px 0 6px}
+  .hero h2{font-size:clamp(24px,6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700;max-width:18ch}
+  .hero p{margin:0;color:var(--muted);max-width:52ch;font-size:15px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none}
+  .chip:active{background:var(--soft)}
+  section.cat{padding:22px 0 4px}
+  section.cat h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .art{position:relative;aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center}
+  .art svg{width:54px;height:54px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .art .ph{position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);background:color-mix(in srgb, var(--card) 80%, transparent);padding:3px 6px;border-radius:6px}
+  .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .item h4{margin:0;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+  .item .desc{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+  .row{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+  .price{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .meta{font-size:12px;color:var(--muted)}
+  .stepper{margin-left:auto;display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+  .stepper button{width:38px;height:38px;border:0;background:transparent;color:var(--ink);font-size:19px;line-height:1;
+    cursor:pointer;border-radius:999px;display:grid;place-items:center}
+  .stepper button:active{background:var(--soft)}
+  .stepper .qty{min-width:22px;text-align:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+  .stepper .qty[data-zero="1"]{color:var(--muted);font-weight:600}
+  .add{border:0;background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:13.5px;padding:9px 14px;
+    border-radius:999px;cursor:pointer;margin-left:auto}
+  .about{margin:30px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+  .about h3{margin:0 0 8px;font-size:15px}
+  .about dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+  .about dt{color:var(--muted)}
+  .about dd{margin:0}
+  footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
+  footer a{text-decoration:underline;text-underline-offset:2px}
+  /* cart bar */
+  .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;transform:translateY(120%);transition:transform .22s ease}
+  .cartbar.on{transform:translateY(0)}
+  .cartbar .sum{font-size:13px;color:var(--muted)}
+  .cartbar .sum b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .cartbar button{margin-left:auto;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;
+    padding:14px 20px;border-radius:14px;cursor:pointer}
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(20,17,15,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:20px 20px 0 0;
+    max-height:92vh;overflow:auto;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+  .sheet.on{transform:translateY(0)}
+  .grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 12px}
+  .close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .sheet h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+  .sheet .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .lines{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+  .lines .ln{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;font-size:14px;border-bottom:1px solid var(--line)}
+  .lines .ln:last-child{border-bottom:0}
+  .lines .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lines .total{background:var(--soft);font-weight:700}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:12px 13px;appearance:none}
+  .field textarea{min-height:70px;resize:vertical}
+  .seg{display:flex;gap:8px}
+  .seg label{flex:1;margin:0}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:12px;
+    font-size:14px;font-weight:600;background:var(--card);color:var(--ink)}
+  .seg input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .send{width:100%;border:0;background:#128C7E;color:#fff;font-weight:700;font-size:16px;padding:16px;border-radius:14px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px}
+  .send svg{width:20px;height:20px;fill:currentColor}
+  .hint{font-size:11.5px;color:var(--muted);text-align:center;margin:9px 0 0;line-height:1.5}
+  .empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo page.</b> Sample clothing boutique, sample prices, placeholder photos. Built by Pillar Fabric. Your page carries your own name, prices and photos.</div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <div class="mark">SB</div>
+      <div style="min-width:0">
+        <h1>Sample Boutique</h1>
+        <p>Osu, Accra · <span class="status"><i></i>Open today 10:00 – 19:00</span></p>
+      </div>
+    </div>
+    <button class="top-cta" id="topCta">Order</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h2>New pieces, sized and sent on WhatsApp.</h2>
+    <p>Pick your size, choose delivery or pickup, and the order reaches the shop already written out. Pay on delivery or by MoMo.</p>
+  </div>
+
+  <nav class="chips" aria-label="Sections">
+      <a class="chip" href="#clothing">Clothing</a>
+      <a class="chip" href="#bags--shoes">Bags & shoes</a>
+      <a class="chip" href="#accessories">Accessories</a>
+  </nav>
+
+  <section class="cat" id="clothing">
+    <h3>Clothing</h3>
+    <div class="grid">
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 1 4-2 2 3 12H7L10 9 8 7l1-4Z"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Kente Two-Piece Set</h4>
+          <p class="desc">Handwoven kente, tailored top and skirt.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵1,200</div>
+              <div class="meta">sizes S–XL</div>
+            </div>
+            <button class="add" data-add="kente-two-piece-set">Add</button>
+            <div class="stepper" data-step="kente-two-piece-set">
+              <button data-dec="kente-two-piece-set" aria-label="Remove one Kente Two-Piece Set">−</button>
+              <span class="qty" data-qty="kente-two-piece-set">0</span>
+              <button data-inc="kente-two-piece-set" aria-label="Add one Kente Two-Piece Set">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 1 4-2 2 3 12H7L10 9 8 7l1-4Z"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Ankara Wrap Dress</h4>
+          <p class="desc">Mid-length wrap dress, wax print.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵480</div>
+              <div class="meta">sizes S–XL</div>
+            </div>
+            <button class="add" data-add="ankara-wrap-dress">Add</button>
+            <div class="stepper" data-step="ankara-wrap-dress">
+              <button data-dec="ankara-wrap-dress" aria-label="Remove one Ankara Wrap Dress">−</button>
+              <span class="qty" data-qty="ankara-wrap-dress">0</span>
+              <button data-inc="ankara-wrap-dress" aria-label="Add one Ankara Wrap Dress">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 1 4-2 2 3 12H7L10 9 8 7l1-4Z"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Linen Co-ord Set</h4>
+          <p class="desc">Top and wide-leg trousers.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵520</div>
+              <div class="meta">sizes S–L</div>
+            </div>
+            <button class="add" data-add="linen-co-ord-set">Add</button>
+            <div class="stepper" data-step="linen-co-ord-set">
+              <button data-dec="linen-co-ord-set" aria-label="Remove one Linen Co-ord Set">−</button>
+              <span class="qty" data-qty="linen-co-ord-set">0</span>
+              <button data-inc="linen-co-ord-set" aria-label="Add one Linen Co-ord Set">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 1 4-2 2 3 12H7L10 9 8 7l1-4Z"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Men's Kaftan</h4>
+          <p class="desc">Embroidered neckline, tailored fit.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵650</div>
+              <div class="meta">sizes M–XXL</div>
+            </div>
+            <button class="add" data-add="men-s-kaftan">Add</button>
+            <div class="stepper" data-step="men-s-kaftan">
+              <button data-dec="men-s-kaftan" aria-label="Remove one Men's Kaftan">−</button>
+              <span class="qty" data-qty="men-s-kaftan">0</span>
+              <button data-inc="men-s-kaftan" aria-label="Add one Men's Kaftan">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" id="bags--shoes">
+    <h3>Bags & shoes</h3>
+    <div class="grid">
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Leather Handbag</h4>
+          <p class="desc">Full-grain leather, detachable strap.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵380</div>
+              <div class="meta">3 colours</div>
+            </div>
+            <button class="add" data-add="leather-handbag">Add</button>
+            <div class="stepper" data-step="leather-handbag">
+              <button data-dec="leather-handbag" aria-label="Remove one Leather Handbag">−</button>
+              <span class="qty" data-qty="leather-handbag">0</span>
+              <button data-inc="leather-handbag" aria-label="Add one Leather Handbag">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h13l5-3-1-3-4 1-3-3-2 1 1 4H3v3Z"/><path d="M3 20h18"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Block Heels</h4>
+          <p class="desc">Comfortable block heel, 3 inches.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵320</div>
+              <div class="meta">sizes 37–42</div>
+            </div>
+            <button class="add" data-add="block-heels">Add</button>
+            <div class="stepper" data-step="block-heels">
+              <button data-dec="block-heels" aria-label="Remove one Block Heels">−</button>
+              <span class="qty" data-qty="block-heels">0</span>
+              <button data-inc="block-heels" aria-label="Add one Block Heels">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" id="accessories">
+    <h3>Accessories</h3>
+    <div class="grid">
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16Z"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Gold Hoop Earrings</h4>
+          <p class="desc">Gold-plated, hypoallergenic.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵120</div>
+              <div class="meta"></div>
+            </div>
+            <button class="add" data-add="gold-hoop-earrings">Add</button>
+            <div class="stepper" data-step="gold-hoop-earrings">
+              <button data-dec="gold-hoop-earrings" aria-label="Remove one Gold Hoop Earrings">−</button>
+              <span class="qty" data-qty="gold-hoop-earrings">0</span>
+              <button data-inc="gold-hoop-earrings" aria-label="Add one Gold Hoop Earrings">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/></svg><span class="ph">photo</span></div>
+        <div class="body">
+          <h4>Silk Head Wrap</h4>
+          <p class="desc">Pure silk, 180 × 30 cm.</p>
+          <div class="row">
+            <div>
+              <div class="price">GH₵90</div>
+              <div class="meta">6 prints</div>
+            </div>
+            <button class="add" data-add="silk-head-wrap">Add</button>
+            <div class="stepper" data-step="silk-head-wrap">
+              <button data-dec="silk-head-wrap" aria-label="Remove one Silk Head Wrap">−</button>
+              <span class="qty" data-qty="silk-head-wrap">0</span>
+              <button data-inc="silk-head-wrap" aria-label="Add one Silk Head Wrap">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="about">
+    <h3>Delivery and payment</h3>
+    <dl>
+      <dt>Shop</dt><dd>Osu, next to the demo address</dd>
+      <dt>Hours</dt><dd>Mon–Sat 10:00–19:00</dd>
+      <dt>Delivery</dt><dd>Accra GH₵30, Kumasi GH₵50 · 1–2 days</dd>
+      <dt>Payment</dt><dd>MoMo before dispatch, or pay on delivery in Accra</dd>
+    </dl>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Demo order page for a clothing boutique in Osu.<br>
+    Every order opens WhatsApp with the order already written out, so nothing is typed twice.<br>
+    Built by Pillar Fabric · <span style="opacity:.8">not a real business</span>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="sum"><span id="cartCount">0 items</span><b id="cartTotal">GH₵0</b></div>
+  <button id="reviewBtn">Review order</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <button class="close" id="closeBtn" aria-label="Close">×</button>
+  <h3 id="sheetTitle">Your order</h3>
+  <p class="sub">Check the pieces, add your size in the note, send it on WhatsApp.</p>
+  <div class="lines" id="lines"></div>
+  <form id="orderForm" onsubmit="return false">
+    <div class="field">
+      <label for="cname">Your name</label>
+      <input id="cname" type="text" autocomplete="name" placeholder="e.g. Ama">
+    </div>
+    <div class="field">
+      <label>Pickup or delivery?</label>
+      <div class="seg">
+        <label><input type="radio" name="fulfil" value="pickup" checked><span>Pickup</span></label>
+        <label><input type="radio" name="fulfil" value="delivery" id="deliveryFee" data-fee="30"><span>Delivery (+GH₵30)</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cnote">Anything else? (optional)</label>
+      <textarea id="cnote" placeholder="e.g. size M in the wrap dress, size 39 in the heels"></textarea>
+    </div>
+    <button class="send" id="sendBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.09c-.25.69-1.45 1.32-2 1.36-.55.05-1.06.24-3.6-.75-3.06-1.2-5-4.33-5.15-4.53-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.18 1.44Z"/></svg>
+      Send order on WhatsApp
+    </button>
+    <p class="hint">This opens WhatsApp with the order already written out. You press send. Nothing is charged here.</p>
+  </form>
+</div>
+
+<script>
+const ITEMS = [{"id": "kente-two-piece-set", "name": "Kente Two-Piece Set", "price": 1200}, {"id": "ankara-wrap-dress", "name": "Ankara Wrap Dress", "price": 480}, {"id": "linen-co-ord-set", "name": "Linen Co-ord Set", "price": 520}, {"id": "men-s-kaftan", "name": "Men's Kaftan", "price": 650}, {"id": "leather-handbag", "name": "Leather Handbag", "price": 380}, {"id": "block-heels", "name": "Block Heels", "price": 320}, {"id": "gold-hoop-earrings", "name": "Gold Hoop Earrings", "price": 120}, {"id": "silk-head-wrap", "name": "Silk Head Wrap", "price": 90}];
+const SHOP_WHATSAPP = "";  // e.g. "233201234567" — fills the order straight to the business
+const MODE = "order";
+const cart = {};
+
+function money(n){ return "GH₵" + n.toLocaleString("en-GH"); }
+
+function render(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
+  document.getElementById("cartCount").textContent = count === 1 ? "1 item" : count + " items";
+  document.getElementById("cartTotal").textContent = money(total);
+  document.getElementById("cartbar").classList.toggle("on", count > 0);
+  document.querySelectorAll("[data-qty]").forEach(el=>{
+    const q = cart[el.dataset.qty] || 0;
+    el.textContent = q;
+    el.dataset.zero = q ? "0" : "1";
+  });
+  document.querySelectorAll("[data-add]").forEach(el=>{
+    el.style.display = (cart[el.dataset.add] ? "none" : "inline-block");
+  });
+  document.querySelectorAll("[data-step]").forEach(el=>{
+    el.style.display = (cart[el.dataset.step] ? "flex" : "none");
+  });
+}
+
+function add(id, n){
+  cart[id] = Math.max(0, (cart[id]||0) + n);
+  if(!cart[id]) delete cart[id];
+  render();
+}
+
+document.addEventListener("click", e=>{
+  const addBtn = e.target.closest("[data-add]");
+  if(addBtn){ add(addBtn.dataset.add, 1); return; }
+  const inc = e.target.closest("[data-inc]");
+  if(inc){ add(inc.dataset.inc, 1); return; }
+  const dec = e.target.closest("[data-dec]");
+  if(dec){ add(dec.dataset.dec, -1); return; }
+});
+
+function openSheet(){
+  const lines = document.getElementById("lines");
+  const rows = Object.entries(cart).map(([id,q])=>{
+    const it = ITEMS.find(i=>i.id===id);
+    return `<div class="ln"><span>${q} × ${it.name}</span><span>${money(it.price*q)}</span></div>`;
+  });
+  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
+  const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
+  lines.innerHTML = rows.join("") + `<div class="ln total"><span>Total</span><span>${money(total + (isDelivery() ? delivery : 0))}</span></div>`;
+  document.getElementById("scrim").classList.add("on");
+  document.getElementById("sheet").classList.add("on");
+}
+function closeSheet(){
+  document.getElementById("scrim").classList.remove("on");
+  document.getElementById("sheet").classList.remove("on");
+}
+function isDelivery(){
+  const el = document.querySelector('input[name="fulfil"]:checked');
+  return el && el.value === "delivery";
+}
+document.getElementById("topCta").onclick = ()=>{ if(Object.keys(cart).length) openSheet(); else document.querySelector(".chips").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("reviewBtn").onclick = openSheet;
+document.getElementById("scrim").onclick = closeSheet;
+document.getElementById("closeBtn").onclick = closeSheet;
+document.querySelectorAll('input[name="fulfil"]').forEach(el=>el.addEventListener("change", ()=>{ if(Object.keys(cart).length) openSheet(); }));
+
+document.getElementById("sendBtn").onclick = ()=>{
+  if(!Object.keys(cart).length) return;
+  const name = document.getElementById("cname").value.trim();
+  const note = document.getElementById("cnote").value.trim();
+  const lines = Object.entries(cart).map(([id,q])=>{
+    const it = ITEMS.find(i=>i.id===id);
+    return `• ${q} × ${it.name} — ${money(it.price*q)}`;
+  });
+  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
+  const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
+  const when = document.getElementById("when") ? document.getElementById("when").value : "";
+  let msg = `Hello Sample Boutique, I would like to ${MODE === "booking" ? "book" : "order"}:\n\n` + lines.join("\n");
+  if(MODE === "order"){
+    msg += `\n\nSubtotal: ${money(total)}`;
+    if(isDelivery()) msg += `\nDelivery: ${money(delivery)}\nTotal: ${money(total + delivery)}\nI would like delivery.`;
+    else msg += `\nI will pick it up.`;
+  } else {
+    msg += `\n\nTotal: ${money(total)}`;
+    if(when) msg += `\nPreferred day and time: ${when}`;
+  }
+  if(name) msg += `\nName: Sample Boutique`;
+  if(note) msg += `\nNote: ${note}`;
+  msg += `\n\n(Sent from the demo page)`;
+  const url = SHOP_WHATSAPP
+    ? `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+};
+render();
+</script>
+</body>
+</html>
