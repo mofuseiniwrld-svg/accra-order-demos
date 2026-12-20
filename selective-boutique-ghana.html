@@ -54,9 +54,10 @@
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
   @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
   .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .art{position:relative;aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center}
+  .art{position:relative;aspect-ratio:16/10;max-height:38vh;min-height:120px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+  .art.noimg::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
   .art svg{width:54px;height:54px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .art .ph{position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--muted);background:color-mix(in srgb, var(--card) 80%, transparent);padding:3px 6px;border-radius:6px}
   .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -156,7 +157,7 @@
     <h3>Clothing</h3>
     <div class="grid">
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Zdeu8UrrTp6CVuQOGlZuRWIYXySOz3MSBBwEyPpvFGtmtEh83A7agGsea1zikrOAWpHlCqpypNK6eMGDs-4xJZc8aDE4uw_sdJA7OWhqRWlM-X8yza9bOqwwsd-ae5asULwvWBw=w1200" alt="Kente Two-Piece Set"><span class="ph"></span></div>
+        <div class="art" data-label="Kente Two-Piece Set"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Zdeu8UrrTp6CVuQOGlZuRWIYXySOz3MSBBwEyPpvFGtmtEh83A7agGsea1zikrOAWpHlCqpypNK6eMGDs-4xJZc8aDE4uw_sdJA7OWhqRWlM-X8yza9bOqwwsd-ae5asULwvWBw=w1200" alt="Kente Two-Piece Set" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Kente Two-Piece Set</h4>
           <p class="desc">Handwoven kente, tailored top and skirt.</p>
@@ -175,7 +176,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7qS25QLXfv-U4oTQfXliCLvgmcP79YVzvw2IA_QhvhgQ2kv2qfz5FRqKUJZUaprNRlYFDWZhcDjndeBBtmesGQ3j26dbt9QPfgoKfDHyTm346wE_qVxqogJ9qIiTkDUXVzjK4B=w1200" alt="Ankara Wrap Dress"><span class="ph"></span></div>
+        <div class="art" data-label="Ankara Wrap Dress"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7qS25QLXfv-U4oTQfXliCLvgmcP79YVzvw2IA_QhvhgQ2kv2qfz5FRqKUJZUaprNRlYFDWZhcDjndeBBtmesGQ3j26dbt9QPfgoKfDHyTm346wE_qVxqogJ9qIiTkDUXVzjK4B=w1200" alt="Ankara Wrap Dress" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Ankara Wrap Dress</h4>
           <p class="desc">Mid-length wrap dress, wax print.</p>
@@ -194,7 +195,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7-k1x4ryGYkCI15_BuzvBglGDTgVL4aeT6Ww7K-Ay5VoWQL3x1XhRrNYceEVvsdPF_i11A-jMYWsAZOJKkxUDOvn_IJkJzFMjl4gKdbW_6UOVLsklghuSWKqoDLpdxKfQba_1dVxg_uUc=w1200" alt="Men's Kaftan"><span class="ph"></span></div>
+        <div class="art" data-label="Men's Kaftan"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7-k1x4ryGYkCI15_BuzvBglGDTgVL4aeT6Ww7K-Ay5VoWQL3x1XhRrNYceEVvsdPF_i11A-jMYWsAZOJKkxUDOvn_IJkJzFMjl4gKdbW_6UOVLsklghuSWKqoDLpdxKfQba_1dVxg_uUc=w1200" alt="Men's Kaftan" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Men's Kaftan</h4>
           <p class="desc">Embroidered neckline, tailored fit.</p>
@@ -219,7 +220,7 @@
     <h3>Bags & shoes</h3>
     <div class="grid">
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7-k1x4ryGYkCI15_BuzvBglGDTgVL4aeT6Ww7K-Ay5VoWQL3x1XhRrNYceEVvsdPF_i11A-jMYWsAZOJKkxUDOvn_IJkJzFMjl4gKdbW_6UOVLsklghuSWKqoDLpdxKfQba_1dVxg_uUc=w1200" alt="Leather Handbag"><span class="ph"></span></div>
+        <div class="art" data-label="Leather Handbag"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7-k1x4ryGYkCI15_BuzvBglGDTgVL4aeT6Ww7K-Ay5VoWQL3x1XhRrNYceEVvsdPF_i11A-jMYWsAZOJKkxUDOvn_IJkJzFMjl4gKdbW_6UOVLsklghuSWKqoDLpdxKfQba_1dVxg_uUc=w1200" alt="Leather Handbag" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Leather Handbag</h4>
           <p class="desc">Full-grain leather, detachable strap.</p>
@@ -238,7 +239,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7i6P_bRKOSoo_d_UvXZ-3fItcFscwbMypbgdRAzwlg14d97U9cUe0DLLUP9ZRotBHovwsnDJFqc0WZ7pdC4XqSIlEYintrsRaDMpkqD6zoAcNrFQZHvvnMd-mKm_IypQdGgqG5=w1200" alt="Block Heels"><span class="ph"></span></div>
+        <div class="art" data-label="Block Heels"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7i6P_bRKOSoo_d_UvXZ-3fItcFscwbMypbgdRAzwlg14d97U9cUe0DLLUP9ZRotBHovwsnDJFqc0WZ7pdC4XqSIlEYintrsRaDMpkqD6zoAcNrFQZHvvnMd-mKm_IypQdGgqG5=w1200" alt="Block Heels" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Block Heels</h4>
           <p class="desc">Comfortable block heel, 3 inches.</p>
@@ -263,7 +264,7 @@
     <h3>Accessories</h3>
     <div class="grid">
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Zdeu8UrrTp6CVuQOGlZuRWIYXySOz3MSBBwEyPpvFGtmtEh83A7agGsea1zikrOAWpHlCqpypNK6eMGDs-4xJZc8aDE4uw_sdJA7OWhqRWlM-X8yza9bOqwwsd-ae5asULwvWBw=w1200" alt="Gold Hoop Earrings"><span class="ph"></span></div>
+        <div class="art" data-label="Gold Hoop Earrings"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Zdeu8UrrTp6CVuQOGlZuRWIYXySOz3MSBBwEyPpvFGtmtEh83A7agGsea1zikrOAWpHlCqpypNK6eMGDs-4xJZc8aDE4uw_sdJA7OWhqRWlM-X8yza9bOqwwsd-ae5asULwvWBw=w1200" alt="Gold Hoop Earrings" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Gold Hoop Earrings</h4>
           <p class="desc">Gold-plated, hypoallergenic.</p>
