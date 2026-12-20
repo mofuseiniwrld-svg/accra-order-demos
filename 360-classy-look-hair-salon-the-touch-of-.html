@@ -54,9 +54,10 @@
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
   @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
   .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .art{position:relative;aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center}
+  .art{position:relative;aspect-ratio:16/10;max-height:38vh;min-height:120px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+  .art.noimg::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
   .art svg{width:54px;height:54px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .art .ph{position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--muted);background:color-mix(in srgb, var(--card) 80%, transparent);padding:3px 6px;border-radius:6px}
   .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -155,7 +156,7 @@
     <h3>Hair</h3>
     <div class="grid">
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb68A0ZQCyM2qUOcetS_Z67UhB0UB6pErEpu9X4ekQUlgWTo9iVUzOzwTGgJWFobb33WvsDyy59MbJ3cNE0wbvGkvzVC5joPgu0qavuVCMYW3b6vM40-C2rpJ9sC7oBTBhO05lJT-GsdqDel=w1200" alt="Knotless Braids (medium)"><span class="ph"></span></div>
+        <div class="art" data-label="Knotless Braids (medium)"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb68A0ZQCyM2qUOcetS_Z67UhB0UB6pErEpu9X4ekQUlgWTo9iVUzOzwTGgJWFobb33WvsDyy59MbJ3cNE0wbvGkvzVC5joPgu0qavuVCMYW3b6vM40-C2rpJ9sC7oBTBhO05lJT-GsdqDel=w1200" alt="Knotless Braids (medium)" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Knotless Braids (medium)</h4>
           <p class="desc">Hair included. Small, medium or jumbo.</p>
@@ -174,7 +175,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6kwNxJfOSPZ1La_gnINxUQQocj_WfCfoqTxUrIgzGci1MyoprKrwvV_X5v05yJbAf9C27aGCWus8rWtWFAVubTznW8P-po9Xhik5HymzuJFih-59TdN5Z9prMnWDWGvHI6Znt3n76o9FYz=w1200" alt="Box Braids"><span class="ph"></span></div>
+        <div class="art" data-label="Box Braids"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6kwNxJfOSPZ1La_gnINxUQQocj_WfCfoqTxUrIgzGci1MyoprKrwvV_X5v05yJbAf9C27aGCWus8rWtWFAVubTznW8P-po9Xhik5HymzuJFih-59TdN5Z9prMnWDWGvHI6Znt3n76o9FYz=w1200" alt="Box Braids" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Box Braids</h4>
           <p class="desc">Classic box braids, any length.</p>
@@ -193,7 +194,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4HDEHZJgpQczvJ9kuiX9Gapmm59u2CBj4zKXfiiQFsjnbOFzgNrbYKT3xB3rMLJ9QpD0lviLiEU3TtgmBItUbHmG9kx-f7AD3UxfGv5iLPJGpszmNgBcUIEY0hpDC7hKilQ_hKpembyAWk=w1200" alt="Wig Install (frontal)"><span class="ph"></span></div>
+        <div class="art" data-label="Wig Install (frontal)"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4HDEHZJgpQczvJ9kuiX9Gapmm59u2CBj4zKXfiiQFsjnbOFzgNrbYKT3xB3rMLJ9QpD0lviLiEU3TtgmBItUbHmG9kx-f7AD3UxfGv5iLPJGpszmNgBcUIEY0hpDC7hKilQ_hKpembyAWk=w1200" alt="Wig Install (frontal)" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Wig Install (frontal)</h4>
           <p class="desc">Melt, cut and style your frontal.</p>
@@ -212,7 +213,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DfbN_OroXX8b8MWKgq-feZ50N9zTAYgheQDM2VytPAi5XrW2_y8FmlPekRCngGkw-WlJMayufVkMfSvlZEM_O7zsVX1vhVLgBGAhcNCQkpirMExCh9k7a5edidpGo3Rdm1w0_WSKzBEs=w1200" alt="Wash, Blow-dry & Style"><span class="ph"></span></div>
+        <div class="art" data-label="Wash, Blow-dry & Style"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DfbN_OroXX8b8MWKgq-feZ50N9zTAYgheQDM2VytPAi5XrW2_y8FmlPekRCngGkw-WlJMayufVkMfSvlZEM_O7zsVX1vhVLgBGAhcNCQkpirMExCh9k7a5edidpGo3Rdm1w0_WSKzBEs=w1200" alt="Wash, Blow-dry & Style" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Wash, Blow-dry & Style</h4>
           <p class="desc">Shampoo, deep condition, blow-dry and style.</p>
@@ -237,7 +238,7 @@
     <h3>Nails</h3>
     <div class="grid">
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4HDEHZJgpQczvJ9kuiX9Gapmm59u2CBj4zKXfiiQFsjnbOFzgNrbYKT3xB3rMLJ9QpD0lviLiEU3TtgmBItUbHmG9kx-f7AD3UxfGv5iLPJGpszmNgBcUIEY0hpDC7hKilQ_hKpembyAWk=w1200" alt="Gel Manicure"><span class="ph"></span></div>
+        <div class="art" data-label="Gel Manicure"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4HDEHZJgpQczvJ9kuiX9Gapmm59u2CBj4zKXfiiQFsjnbOFzgNrbYKT3xB3rMLJ9QpD0lviLiEU3TtgmBItUbHmG9kx-f7AD3UxfGv5iLPJGpszmNgBcUIEY0hpDC7hKilQ_hKpembyAWk=w1200" alt="Gel Manicure" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Gel Manicure</h4>
           <p class="desc">Shape, cuticle care, gel colour.</p>
@@ -256,7 +257,7 @@
         </div>
       </article>
       <article class="item">
-        <div class="art"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DfbN_OroXX8b8MWKgq-feZ50N9zTAYgheQDM2VytPAi5XrW2_y8FmlPekRCngGkw-WlJMayufVkMfSvlZEM_O7zsVX1vhVLgBGAhcNCQkpirMExCh9k7a5edidpGo3Rdm1w0_WSKzBEs=w1200" alt="Pedicure"><span class="ph"></span></div>
+        <div class="art" data-label="Pedicure"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DfbN_OroXX8b8MWKgq-feZ50N9zTAYgheQDM2VytPAi5XrW2_y8FmlPekRCngGkw-WlJMayufVkMfSvlZEM_O7zsVX1vhVLgBGAhcNCQkpirMExCh9k7a5edidpGo3Rdm1w0_WSKzBEs=w1200" alt="Pedicure" loading="lazy" onerror="this.parentNode.classList.add(&#39;noimg&#39;);this.remove()"><span class="ph"></span></div>
         <div class="body">
           <h4>Pedicure</h4>
           <p class="desc">Soak, scrub, gel colour.</p>
