@@ -338,7 +338,7 @@ const SHOP_WHATSAPP = "233505390650";  // e.g. "233201234567" — fills the orde
 const MODE = "order";
 const cart = {};
 
-function money(n){ return "GH₵" + n.toLocaleString("en-GH"); }
+function money(n){ return n === 0 ? "Ask" : "GH₵" + n.toLocaleString("en-GH"); }
 
 function render(){
   const count = Object.values(cart).reduce((a,b)=>a+b,0);
@@ -382,7 +382,8 @@ function openSheet(){
   });
   const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
   const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
-  lines.innerHTML = rows.join("") + `<div class="ln total"><span>Total</span><span>${money(total + (isDelivery() ? delivery : 0))}</span></div>`;
+  const grand = total + (isDelivery() ? delivery : 0);
+  lines.innerHTML = rows.join("") + `<div class="ln total"><span>Total</span><span>${grand === 0 ? "Prices on request" : money(grand)}</span></div>`;
   document.getElementById("scrim").classList.add("on");
   document.getElementById("sheet").classList.add("on");
 }
@@ -402,7 +403,7 @@ document.querySelectorAll('input[name="fulfil"]').forEach(el=>el.addEventListene
 
 document.getElementById("sendBtn").onclick = ()=>{
   if(!Object.keys(cart).length) return;
-  const name = document.getElementById("cname").value.trim();
+  const custName = document.getElementById("cname").value.trim();
   const note = document.getElementById("cnote").value.trim();
   const lines = Object.entries(cart).map(([id,q])=>{
     const it = ITEMS.find(i=>i.id===id);
@@ -412,15 +413,16 @@ document.getElementById("sendBtn").onclick = ()=>{
   const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
   const when = document.getElementById("when") ? document.getElementById("when").value : "";
   let msg = `Hello Liv Resto Lounge, I would like to ${MODE === "booking" ? "book" : "order"}:\n\n` + lines.join("\n");
-  if(MODE === "order"){
+  if(MODE === "order" && total > 0){
     msg += `\n\nSubtotal: ${money(total)}`;
     if(isDelivery()) msg += `\nDelivery: ${money(delivery)}\nTotal: ${money(total + delivery)}\nI would like delivery.`;
     else msg += `\nI will pick it up.`;
-  } else {
+  } else if(total > 0) {
     msg += `\n\nTotal: ${money(total)}`;
     if(when) msg += `\nPreferred day and time: ${when}`;
   }
-  if(name) msg += `\nName: Liv Resto Lounge`;
+  if(total === 0) msg += `\n\nPrices on request. Please tell me what each one costs.`;
+  if(custName) msg += `\nName: ${custName}`;
   if(note) msg += `\nNote: ${note}`;
   msg += `\n\n(Sent from the demo page)`;
   const url = SHOP_WHATSAPP
