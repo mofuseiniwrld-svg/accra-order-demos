@@ -3,429 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FDF7F9">
-<title>ROLAND HAIR SALON — GL-003-2907, 21 Jubilee Well St | Demo order page</title>
-<meta name="description" content="Demo order page for a beauty salon in GL-003-2907, 21 Jubilee Well St, Accra. Sample menu, sample prices. Built by Shuttlewright.">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F5F0">
+<title>ROLAND HAIR SALON — GL-003-2907, 21 Jubilee Well St, Accra</title>
 <style>
   :root{
-    --bg:#FDF7F9; --card:#FFFFFF; --ink:#1E1A17; --muted:#7A6E63; --line:#EDE1D3;
-    --accent:#9D174D; --accent-ink:#FFFFFF; --soft:#F8E9EF;
-    --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px -12px rgba(0,0,0,.25);
+    --paper:#F7F5F0; --ink:#14100F; --quiet:#6E665E; --rule:#DAD3C7;
+    --cobalt:#1F3A93; --cobalt-ink:#FFFFFF;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:16px; line-height:1.45; -webkit-font-smoothing:antialiased;
-    padding-bottom:calc(96px + env(safe-area-inset-bottom));
-  }
-  a{color:inherit}
-  .demo-bar{
-    background:#14110F; color:#F6F1E7; font-size:12.5px; line-height:1.35;
-    padding:9px 16px; text-align:center; letter-spacing:.01em;
-  }
-  .demo-bar b{font-weight:600}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-  header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
-  .top-row{display:flex;align-items:center;gap:12px;padding:10px 0}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);
-    display:grid;place-items:center;font-weight:700;font-size:17px;flex:0 0 auto}
-  .brand h1{font-size:16.5px;margin:0;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
-  .status{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#166534;font-weight:600}
-  .status i{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block}
-  .top-cta{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);
-    text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 14px;border-radius:999px;border:0;cursor:pointer;flex:0 0 auto}
-  .hero{padding:26px 0 6px}
-  .hero h2{font-size:clamp(24px,6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700;max-width:18ch}
-  .hero p{margin:0;color:var(--muted);max-width:52ch;font-size:15px}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-    padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none}
-  .chip:active{background:var(--soft)}
-  section.cat{padding:22px 0 4px}
-  section.cat h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
-  .grid{display:grid;grid-template-columns:1fr;gap:12px}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .art{position:relative;aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center}
-  .art svg{width:54px;height:54px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-  .art img{width:100%;height:100%;object-fit:cover;display:block}
-  .art .ph{position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--muted);background:color-mix(in srgb, var(--card) 80%, transparent);padding:3px 6px;border-radius:6px}
-  .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .item h4{margin:0;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
-  .item .desc{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
-  .row{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
-  .price{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-  .meta{font-size:12px;color:var(--muted)}
-  .stepper{margin-left:auto;display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
-  .stepper button{width:38px;height:38px;border:0;background:transparent;color:var(--ink);font-size:19px;line-height:1;
-    cursor:pointer;border-radius:999px;display:grid;place-items:center}
-  .stepper button:active{background:var(--soft)}
-  .stepper .qty{min-width:22px;text-align:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
-  .stepper .qty[data-zero="1"]{color:var(--muted);font-weight:600}
-  .add{border:0;background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:13.5px;padding:9px 14px;
-    border-radius:999px;cursor:pointer;margin-left:auto}
-  .about{margin:30px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
-  .about h3{margin:0 0 8px;font-size:15px}
-  .about dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}
-  .about dt{color:var(--muted)}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.45;letter-spacing:-.01em;
+    padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+  /* hero: their work, edge to edge */
+  .hero{position:relative;background:#E7E1D6;height:42vh;min-height:280px;max-height:400px;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hero.noimg::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(135deg,#E7E1D6 0 12px,#DED7CA 12px 24px)}
+  .hero .badge{position:absolute;left:16px;top:calc(16px + env(safe-area-inset-top));
+    background:rgba(20,16,15,.82);color:#F7F5F0;font-size:12px;line-height:1.2;
+    padding:7px 10px;border-radius:3px;max-width:80%}
+
+  /* masthead under the photo */
+  .mast{padding:18px 20px 4px}
+  .mast h1{margin:0;font-size:clamp(34px,10.5vw,46px);line-height:.98;font-weight:700;letter-spacing:-.035em}
+  .mast .where{margin:10px 0 0;color:var(--quiet);font-size:15px}
+  .mast .where strong{color:var(--ink);font-weight:600}
+  .mast .lede{margin:10px 0 0;font-size:16.5px;line-height:1.4;max-width:26ch}
+
+  /* the price list is the page */
+  .list{padding:8px 20px 0}
+  .group{margin-top:30px}
+  .group h2{margin:0 0 2px;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+  .group .note{margin:0 0 6px;color:var(--quiet);font-size:13.5px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;
+    padding:15px 0;border-top:1px solid var(--rule);cursor:pointer}
+  .row:last-child{border-bottom:1px solid var(--rule)}
+  .row .name{font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .row .dur{grid-column:1;color:var(--quiet);font-size:13.5px;margin-top:2px}
+  .row .amt{grid-column:2;grid-row:1;font-size:18px;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .ctl{grid-column:2;grid-row:2;justify-self:end;margin-top:4px}
+  .row .plus{border:1px solid var(--ink);background:transparent;color:var(--ink);
+    width:34px;height:34px;border-radius:50%;font-size:19px;line-height:1;cursor:pointer;
+    display:grid;place-items:center}
+  .row .step{display:none;align-items:center;gap:0;border:1px solid var(--ink);border-radius:50px}
+  .row[data-qty]:not([data-qty="0"]) .plus{display:none}
+  .row[data-qty]:not([data-qty="0"]) .step{display:inline-flex}
+  .step button{width:34px;height:34px;border:0;background:transparent;color:var(--ink);font-size:17px;cursor:pointer}
+  .step .n{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .row .thumb{display:none}
+
+  /* about */
+  .about{margin:34px 20px 0;padding-top:18px;border-top:2px solid var(--ink)}
+  .about h2{margin:0 0 8px;font-size:15px}
+  .about p{margin:0 0 8px;color:var(--quiet);font-size:14.5px;max-width:34ch}
+  .about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:12px 0 0;font-size:14.5px}
+  .about dt{color:var(--quiet)}
   .about dd{margin:0}
-  footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
-  footer a{text-decoration:underline;text-underline-offset:2px}
-  /* cart bar */
-  .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-    background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);
-    display:flex;align-items:center;gap:12px;transform:translateY(120%);transition:transform .22s ease}
-  .cartbar.on{transform:translateY(0)}
-  .cartbar .sum{font-size:13px;color:var(--muted)}
-  .cartbar .sum b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-  .cartbar button{margin-left:auto;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;
-    padding:14px 20px;border-radius:14px;cursor:pointer}
-  /* sheet */
-  .scrim{position:fixed;inset:0;background:rgba(20,17,15,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+
+  footer{padding:26px 20px 34px;color:var(--quiet);font-size:12.5px;line-height:1.55;max-width:40ch}
+
+  /* one action, always there */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:var(--ink);color:#F7F5F0;display:flex;align-items:center;gap:14px}
+  .bar .tot{font-size:13px;line-height:1.25;color:#CFC7BA}
+  .bar .tot b{display:block;font-size:19px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .bar button{margin-left:auto;background:var(--cobalt);color:var(--cobalt-ink);border:0;opacity:.45;
+    font:inherit;font-weight:700;font-size:16px;padding:14px 18px;border-radius:6px;cursor:pointer}
+
+  /* order sheet */
+  .scrim{position:fixed;inset:0;background:rgba(20,16,15,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .18s}
   .scrim.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:20px 20px 0 0;
-    max-height:92vh;overflow:auto;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
-    padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);
+    border-radius:14px 14px 0 0;max-height:90vh;overflow:auto;transform:translateY(101%);
+    transition:transform .24s cubic-bezier(.2,.8,.2,1);padding:6px 20px calc(22px + env(safe-area-inset-bottom))}
   .sheet.on{transform:translateY(0)}
-  .grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 12px}
-  .close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
-    background:var(--card);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
-  .sheet h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
-  .sheet .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
-  .lines{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
-  .lines .ln{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;font-size:14px;border-bottom:1px solid var(--line)}
-  .lines .ln:last-child{border-bottom:0}
-  .lines .ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .lines .total{background:var(--soft);font-weight:700}
-  .field{margin-bottom:11px}
-  .field label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:5px}
-  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);
-    border:1px solid var(--line);border-radius:12px;padding:12px 13px;appearance:none}
-  .field textarea{min-height:70px;resize:vertical}
-  .seg{display:flex;gap:8px}
-  .seg label{flex:1;margin:0}
-  .seg input{position:absolute;opacity:0;pointer-events:none}
-  .seg span{display:block;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:12px;
-    font-size:14px;font-weight:600;background:var(--card);color:var(--ink)}
-  .seg input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-  .send{width:100%;border:0;background:#128C7E;color:#fff;font-weight:700;font-size:16px;padding:16px;border-radius:14px;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px}
-  .send svg{width:20px;height:20px;fill:currentColor}
-  .hint{font-size:11.5px;color:var(--muted);text-align:center;margin:9px 0 0;line-height:1.5}
-  .empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
+  .sheet .grab{width:38px;height:4px;background:var(--rule);border-radius:99px;margin:8px auto 14px}
+  .sheet h2{margin:0 0 2px;font-size:24px;letter-spacing:-.03em}
+  .sheet p.sub{margin:0 0 16px;color:var(--quiet);font-size:14.5px}
+  .lines{border-top:1px solid var(--rule);margin-bottom:16px}
+  .ln{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+  .ln b{font-variant-numeric:tabular-nums}
+  .ln.sum{border-bottom:0;font-weight:700;font-size:17px;padding-top:14px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--quiet);margin-bottom:5px}
+  .field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:transparent;border:0;border-bottom:1px solid var(--ink);padding:9px 0}
+  .field textarea{min-height:54px;resize:vertical}
+  .send{width:100%;margin-top:8px;background:var(--cobalt);color:#fff;border:0;font:inherit;
+    font-weight:700;font-size:17px;padding:16px;border-radius:6px;cursor:pointer}
+  .fine{margin:10px 0 0;color:var(--quiet);font-size:12.5px;line-height:1.5}
+  .close{position:absolute;top:10px;right:14px;width:34px;height:34px;border:0;background:transparent;
+    color:var(--quiet);font-size:24px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>Draft order page for ROLAND HAIR SALON.</b> Photos are from your public Google listing. Prices are a starting point, not yours yet: send your real menu or price list and we put it in today.</div>
 
-<header class="top">
-  <div class="wrap top-row">
-    <div class="brand">
-      <div class="mark">RH</div>
-      <div style="min-width:0">
-        <h1>ROLAND HAIR SALON</h1>
-        <p>GL-003-2907, 21 Jubilee Well St, Accra · <span class="status"><i></i>Open today</span></p>
-      </div>
-    </div>
-    <button class="top-cta" id="topCta">Book</button>
+<div class="hero" id="hero">
+  <img id="heroImg" alt="ROLAND HAIR SALON" src=""
+       onerror="document.getElementById('hero').classList.add('noimg');this.remove()">
+  <span class="badge">Draft for ROLAND HAIR SALON. Photos from your public listing. Prices are a starting point, not theirs yet.</span>
+</div>
+
+<div class="mast">
+  <h1>ROLAND<br>HAIR SALON</h1>
+  <p class="where"><strong>GL-003-2907, 21 Jubilee Well St</strong> · open today</p>
+  <p class="lede">Braids, styling and nails. Pick a service and the salon gets it on WhatsApp.</p>
+</div>
+
+<div class="list" id="list">
+  <div class="group">
+    <h2>Hair</h2>
+    <p class="note"></p>
+    <div><div class="row" data-id="roland-0-0" data-qty="0"><span class="name">Knotless braids</span><span class="amt">GH₵350</span><span class="dur">about 3 hours</span><span class="ctl"><button class="plus" data-add="roland-0-0" aria-label="Add Knotless braids">+</button><span class="step"><button data-dec="roland-0-0" aria-label="Remove one">−</button><span class="n" data-n="roland-0-0">0</span><button data-inc="roland-0-0" aria-label="Add one">+</button></span></span></div><div class="row" data-id="roland-0-1" data-qty="0"><span class="name">Box braids</span><span class="amt">GH₵280</span><span class="dur">about 2.5 hours</span><span class="ctl"><button class="plus" data-add="roland-0-1" aria-label="Add Box braids">+</button><span class="step"><button data-dec="roland-0-1" aria-label="Remove one">−</button><span class="n" data-n="roland-0-1">0</span><button data-inc="roland-0-1" aria-label="Add one">+</button></span></span></div><div class="row" data-id="roland-0-2" data-qty="0"><span class="name">Wig install, frontal</span><span class="amt">GH₵400</span><span class="dur">about 2 hours</span><span class="ctl"><button class="plus" data-add="roland-0-2" aria-label="Add Wig install, frontal">+</button><span class="step"><button data-dec="roland-0-2" aria-label="Remove one">−</button><span class="n" data-n="roland-0-2">0</span><button data-inc="roland-0-2" aria-label="Add one">+</button></span></span></div><div class="row" data-id="roland-0-3" data-qty="0"><span class="name">Wash, blow-dry and style</span><span class="amt">GH₵180</span><span class="dur">about 1 hour</span><span class="ctl"><button class="plus" data-add="roland-0-3" aria-label="Add Wash, blow-dry and style">+</button><span class="step"><button data-dec="roland-0-3" aria-label="Remove one">−</button><span class="n" data-n="roland-0-3">0</span><button data-inc="roland-0-3" aria-label="Add one">+</button></span></span></div></div>
   </div>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <h2>Order from your phone, confirmed on WhatsApp.</h2>
-    <p>Pick a service, say when you can come, and the booking lands on WhatsApp.</p>
+  <div class="group">
+    <h2>Nails</h2>
+    <p class="note"></p>
+    <div><div class="row" data-id="roland-1-0" data-qty="0"><span class="name">Gel manicure</span><span class="amt">GH₵120</span><span class="dur">45 minutes</span><span class="ctl"><button class="plus" data-add="roland-1-0" aria-label="Add Gel manicure">+</button><span class="step"><button data-dec="roland-1-0" aria-label="Remove one">−</button><span class="n" data-n="roland-1-0">0</span><button data-inc="roland-1-0" aria-label="Add one">+</button></span></span></div><div class="row" data-id="roland-1-1" data-qty="0"><span class="name">Pedicure</span><span class="amt">GH₵170</span><span class="dur">1 hour</span><span class="ctl"><button class="plus" data-add="roland-1-1" aria-label="Add Pedicure">+</button><span class="step"><button data-dec="roland-1-1" aria-label="Remove one">−</button><span class="n" data-n="roland-1-1">0</span><button data-inc="roland-1-1" aria-label="Add one">+</button></span></span></div></div>
   </div>
+</div>
 
-  <nav class="chips" aria-label="Sections">
-      <a class="chip" href="#hair">Hair</a>
-      <a class="chip" href="#nails">Nails</a>
-  </nav>
-
-  <section class="cat" id="hair">
-    <h3>Hair</h3>
-    <div class="grid">
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7c0-1.5 1-2 1-3M13 7c0-1.5 1-2 1-3"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Knotless Braids (medium)</h4>
-          <p class="desc">Hair included. Small, medium or jumbo.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵350</div>
-              <div class="meta">about 3 hrs</div>
-            </div>
-            <button class="add" data-add="knotless-braids-medium">Add</button>
-            <div class="stepper" data-step="knotless-braids-medium">
-              <button data-dec="knotless-braids-medium" aria-label="Remove one Knotless Braids (medium)">−</button>
-              <span class="qty" data-qty="knotless-braids-medium">0</span>
-              <button data-inc="knotless-braids-medium" aria-label="Add one Knotless Braids (medium)">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 7-6 11-6 3 0 5 2 6 6-1 4-3 6-6 6-4 0-8-2-11-6Z"/><circle cx="15" cy="11" r=".6"/><path d="M3 12 1 9v6l2-3Z"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Box Braids</h4>
-          <p class="desc">Classic box braids, any length.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵280</div>
-              <div class="meta">about 2.5 hrs</div>
-            </div>
-            <button class="add" data-add="box-braids">Add</button>
-            <div class="stepper" data-step="box-braids">
-              <button data-dec="box-braids" aria-label="Remove one Box Braids">−</button>
-              <span class="qty" data-qty="box-braids">0</span>
-              <button data-inc="box-braids" aria-label="Add one Box Braids">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16Z"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Wig Install (frontal)</h4>
-          <p class="desc">Melt, cut and style your frontal.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵400</div>
-              <div class="meta">about 2 hrs</div>
-            </div>
-            <button class="add" data-add="wig-install-frontal">Add</button>
-            <div class="stepper" data-step="wig-install-frontal">
-              <button data-dec="wig-install-frontal" aria-label="Remove one Wig Install (frontal)">−</button>
-              <span class="qty" data-qty="wig-install-frontal">0</span>
-              <button data-inc="wig-install-frontal" aria-label="Add one Wig Install (frontal)">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Wash, Blow-dry & Style</h4>
-          <p class="desc">Shampoo, deep condition, blow-dry and style.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵180</div>
-              <div class="meta">about 1 hr</div>
-            </div>
-            <button class="add" data-add="wash-blow-dry--style">Add</button>
-            <div class="stepper" data-step="wash-blow-dry--style">
-              <button data-dec="wash-blow-dry--style" aria-label="Remove one Wash, Blow-dry & Style">−</button>
-              <span class="qty" data-qty="wash-blow-dry--style">0</span>
-              <button data-inc="wash-blow-dry--style" aria-label="Add one Wash, Blow-dry & Style">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="cat" id="nails">
-    <h3>Nails</h3>
-    <div class="grid">
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 7-6 11-6 3 0 5 2 6 6-1 4-3 6-6 6-4 0-8-2-11-6Z"/><circle cx="15" cy="11" r=".6"/><path d="M3 12 1 9v6l2-3Z"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Gel Manicure</h4>
-          <p class="desc">Shape, cuticle care, gel colour.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵120</div>
-              <div class="meta">45 min</div>
-            </div>
-            <button class="add" data-add="gel-manicure">Add</button>
-            <div class="stepper" data-step="gel-manicure">
-              <button data-dec="gel-manicure" aria-label="Remove one Gel Manicure">−</button>
-              <span class="qty" data-qty="gel-manicure">0</span>
-              <button data-inc="gel-manicure" aria-label="Add one Gel Manicure">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="item">
-        <div class="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16Z"/></svg><span class="ph">photo</span></div>
-        <div class="body">
-          <h4>Pedicure</h4>
-          <p class="desc">Soak, scrub, gel colour.</p>
-          <div class="row">
-            <div>
-              <div class="price">GH₵150</div>
-              <div class="meta">1 hr</div>
-            </div>
-            <button class="add" data-add="pedicure">Add</button>
-            <div class="stepper" data-step="pedicure">
-              <button data-dec="pedicure" aria-label="Remove one Pedicure">−</button>
-              <span class="qty" data-qty="pedicure">0</span>
-              <button data-inc="pedicure" aria-label="Add one Pedicure">+</button>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <div class="about">
-    <h3>Before you book</h3>
-    <dl>
-      <dt>Address</dt><dd>GL-003-2907, 21 Jubilee Well St, Accra</dd>
-      <dt>Hours</dt><dd>Ask us / set your hours here</dd>
-      <dt>Payment</dt><dd>MoMo or cash</dd>
-      <dt>Contact</dt><dd>+233 57 425 9928</dd>
-    </dl>
-  </div>
-</main>
+<div class="about">
+  <h2>Before you book</h2>
+  <p>Prices are a starting point, not this shop's own yet. Send their list and they go in today.</p>
+  <dl>
+    <dt>Where</dt><dd>GL-003-2907, 21 Jubilee Well St, Accra</dd>
+    <dt>Hours</dt><dd>open today</dd>
+    <dt>Contact</dt><dd>+233 57 425 9928</dd>
+  </dl>
+</div>
 
 <footer>
-  <div class="wrap">
-    Demo order page for a beauty salon in GL-003-2907, 21 Jubilee Well St.<br>
-    Every order opens WhatsApp with the order already written out, so nothing is typed twice.<br>
-    Built by Shuttlewright · <span style="opacity:.8">not a real business</span>
-  </div>
+  Draft order page built for ROLAND HAIR SALON. Their photos, their prices, their WhatsApp number. Nothing here is live to customers until the shop says yes.
 </footer>
 
-<div class="cartbar" id="cartbar">
-  <div class="sum"><span id="cartCount">0 items</span><b id="cartTotal">GH₵0</b></div>
-  <button id="reviewBtn">Review order</button>
+<div class="bar">
+  <div class="tot"><span id="count">Nothing picked yet</span><b id="total">GH₵0</b></div>
+  <button id="review">Review booking</button>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="grab"></div>
-  <button class="close" id="closeBtn" aria-label="Close">×</button>
-  <h3 id="sheetTitle">Your booking</h3>
-  <p class="sub">Check the list, add your name, send it on WhatsApp.</p>
+  <button class="close" id="close" aria-label="Close">×</button>
+  <h2>Your booking</h2>
+  <p class="sub">Check it, add your name, send it to ROLAND HAIR SALON on WhatsApp.</p>
   <div class="lines" id="lines"></div>
-  <form id="orderForm" onsubmit="return false">
-    <div class="field">
-      <label for="cname">Your name</label>
-      <input id="cname" type="text" autocomplete="name" placeholder="e.g. Ama">
-    </div>
-    <div class="field">
-      <label for="when">Preferred day and time</label>
-      <input id="when" type="text" placeholder="e.g. Saturday morning, or Fri 4pm">
-    </div>
-    <div class="field">
-      <label for="cnote">Anything else? (optional)</label>
-      <textarea id="cnote" placeholder="e.g. size, colour, or anything we should know"></textarea>
-    </div>
-    <button class="send" id="sendBtn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.09c-.25.69-1.45 1.32-2 1.36-.55.05-1.06.24-3.6-.75-3.06-1.2-5-4.33-5.15-4.53-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.18 1.44Z"/></svg>
-      Send booking on WhatsApp
-    </button>
-    <p class="hint">This opens WhatsApp with the booking already written out. You press send. Nothing is charged here.</p>
-  </form>
+  <div class="field"><label for="cname">Your name</label><input id="cname" type="text" autocomplete="name" placeholder="Ama"></div>
+  <div class="field"><label for="when">When can you come?</label><input id="when" type="text" placeholder="Saturday morning, or Friday after 4"></div>
+  <div class="field"><label for="cnote">Anything else</label><textarea id="cnote" placeholder="Hair length, colour, or a photo you will send"></textarea></div>
+  <button class="send" id="send">Send booking on WhatsApp</button>
+  <p class="fine">This opens WhatsApp with the booking already written. You press send. Nothing is charged here.</p>
 </div>
 
 <script>
-const ITEMS = [{"id": "knotless-braids-medium", "name": "Knotless Braids (medium)", "price": 350}, {"id": "box-braids", "name": "Box Braids", "price": 280}, {"id": "wig-install-frontal", "name": "Wig Install (frontal)", "price": 400}, {"id": "wash-blow-dry--style", "name": "Wash, Blow-dry & Style", "price": 180}, {"id": "gel-manicure", "name": "Gel Manicure", "price": 120}, {"id": "pedicure", "name": "Pedicure", "price": 150}];
-const SHOP_WHATSAPP = "233574259928";  // e.g. "233201234567" — fills the order straight to the business
-const MODE = "booking";
+const SHOP_WHATSAPP = "233574259928";
+const ITEMS = [{"id": "roland-0-0", "name": "Knotless braids", "price": 350, "dur": "about 3 hours"}, {"id": "roland-0-1", "name": "Box braids", "price": 280, "dur": "about 2.5 hours"}, {"id": "roland-0-2", "name": "Wig install, frontal", "price": 400, "dur": "about 2 hours"}, {"id": "roland-0-3", "name": "Wash, blow-dry and style", "price": 180, "dur": "about 1 hour"}, {"id": "roland-1-0", "name": "Gel manicure", "price": 120, "dur": "45 minutes"}, {"id": "roland-1-1", "name": "Pedicure", "price": 170, "dur": "1 hour"}];
 const cart = {};
+const money = n => n === 0 ? "Ask" : "GH₵" + n.toLocaleString("en-GH");
 
-function money(n){ return n === 0 ? "Ask" : "GH₵" + n.toLocaleString("en-GH"); }
-
-function render(){
-  const count = Object.values(cart).reduce((a,b)=>a+b,0);
-  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
-  document.getElementById("cartCount").textContent = count === 1 ? "1 item" : count + " items";
-  document.getElementById("cartTotal").textContent = money(total);
-  document.getElementById("cartbar").classList.toggle("on", count > 0);
-  document.querySelectorAll("[data-qty]").forEach(el=>{
-    const q = cart[el.dataset.qty] || 0;
-    el.textContent = q;
-    el.dataset.zero = q ? "0" : "1";
-  });
-  document.querySelectorAll("[data-add]").forEach(el=>{
-    el.style.display = (cart[el.dataset.add] ? "none" : "inline-block");
-  });
-  document.querySelectorAll("[data-step]").forEach(el=>{
-    el.style.display = (cart[el.dataset.step] ? "flex" : "none");
-  });
+function row(it){
+  return `<div class="row" data-id="${it.id}" data-qty="0">
+    <span class="name">${it.name}</span>
+    <span class="amt">${money(it.price)}</span>
+    <span class="dur">${it.dur}</span>
+    <span class="ctl">
+      <button class="plus" data-add="${it.id}" aria-label="Add ${it.name}">+</button>
+      <span class="step"><button data-dec="${it.id}" aria-label="Remove one">−</button><span class="n" data-n="${it.id}">0</span><button data-inc="${it.id}" aria-label="Add one">+</button></span>
+    </span>
+  </div>`;
 }
 
-function add(id, n){
-  cart[id] = Math.max(0, (cart[id]||0) + n);
-  if(!cart[id]) delete cart[id];
-  render();
+
+function render(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const t = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
+  document.getElementById("count").textContent = n === 0 ? "Tap to start" : (n === 1 ? "1 service" : n + " services");
+  document.getElementById("total").textContent = t === 0 ? "GH₵0" : money(t);
+  const rb=document.getElementById("review"); rb.disabled = n===0; rb.style.opacity = n===0 ? .45 : 1;
+  document.querySelectorAll(".row").forEach(r=>{ r.dataset.qty = cart[r.dataset.id] || 0; });
+  document.querySelectorAll("[data-n]").forEach(e=>{ e.textContent = cart[e.dataset.n] || 0; });
 }
 
 document.addEventListener("click", e=>{
-  const addBtn = e.target.closest("[data-add]");
-  if(addBtn){ add(addBtn.dataset.add, 1); return; }
-  const inc = e.target.closest("[data-inc]");
-  if(inc){ add(inc.dataset.inc, 1); return; }
-  const dec = e.target.closest("[data-dec]");
-  if(dec){ add(dec.dataset.dec, -1); return; }
+  const add = e.target.closest("[data-add]"); if(add){ cart[add.dataset.add] = (cart[add.dataset.add]||0)+1; render(); return; }
+  const inc = e.target.closest("[data-inc]"); if(inc){ cart[inc.dataset.inc]++; render(); return; }
+  const dec = e.target.closest("[data-dec]"); if(dec){ const k=dec.dataset.dec; cart[k]--; if(cart[k]<=0) delete cart[k]; render(); return; }
+  if(e.target.closest(".row") && !e.target.closest("button")){ const id=e.target.closest(".row").dataset.id; cart[id]=(cart[id]||0)+1; render(); }
 });
 
 function openSheet(){
-  const lines = document.getElementById("lines");
-  const rows = Object.entries(cart).map(([id,q])=>{
-    const it = ITEMS.find(i=>i.id===id);
-    return `<div class="ln"><span>${q} × ${it.name}</span><span>${money(it.price*q)}</span></div>`;
-  });
-  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
-  const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
-  const grand = total + (isDelivery() ? delivery : 0);
-  lines.innerHTML = rows.join("") + `<div class="ln total"><span>Total</span><span>${grand === 0 ? "Prices on request" : money(grand)}</span></div>`;
-  document.getElementById("scrim").classList.add("on");
-  document.getElementById("sheet").classList.add("on");
+  const rows = Object.entries(cart).map(([id,q])=>{ const it=ITEMS.find(i=>i.id===id);
+    return `<div class="ln"><span>${q} × ${it.name}</span><b>${money(it.price*q)}</b></div>`; });
+  const t = Object.entries(cart).reduce((a,[id,q])=>a+ITEMS.find(i=>i.id===id).price*q,0);
+  document.getElementById("lines").innerHTML = rows.join("") + `<div class="ln sum"><span>Total</span><b>${money(t)}</b></div>`;
+  document.getElementById("scrim").classList.add("on"); document.getElementById("sheet").classList.add("on");
 }
-function closeSheet(){
-  document.getElementById("scrim").classList.remove("on");
-  document.getElementById("sheet").classList.remove("on");
-}
-function isDelivery(){
-  const el = document.querySelector('input[name="fulfil"]:checked');
-  return el && el.value === "delivery";
-}
-document.getElementById("topCta").onclick = ()=>{ if(Object.keys(cart).length) openSheet(); else document.querySelector(".chips").scrollIntoView({behavior:"smooth"}); };
-document.getElementById("reviewBtn").onclick = openSheet;
+function closeSheet(){ document.getElementById("scrim").classList.remove("on"); document.getElementById("sheet").classList.remove("on"); }
+document.getElementById("review").onclick = openSheet;
 document.getElementById("scrim").onclick = closeSheet;
-document.getElementById("closeBtn").onclick = closeSheet;
-document.querySelectorAll('input[name="fulfil"]').forEach(el=>el.addEventListener("change", ()=>{ if(Object.keys(cart).length) openSheet(); }));
+document.getElementById("close").onclick = closeSheet;
 
-document.getElementById("sendBtn").onclick = ()=>{
+document.getElementById("send").onclick = ()=>{
   if(!Object.keys(cart).length) return;
+  const lines = Object.entries(cart).map(([id,q])=>{ const it=ITEMS.find(i=>i.id===id);
+    return `• ${q} × ${it.name} — ${money(it.price*q)}`; });
+  const t = Object.entries(cart).reduce((a,[id,q])=>a+ITEMS.find(i=>i.id===id).price*q,0);
   const custName = document.getElementById("cname").value.trim();
+  const when = document.getElementById("when").value.trim();
   const note = document.getElementById("cnote").value.trim();
-  const lines = Object.entries(cart).map(([id,q])=>{
-    const it = ITEMS.find(i=>i.id===id);
-    return `• ${q} × ${it.name} — ${money(it.price*q)}`;
-  });
-  const total = Object.entries(cart).reduce((a,[id,q])=>a + ITEMS.find(i=>i.id===id).price*q, 0);
-  const delivery = MODE === "order" ? Number(document.getElementById("deliveryFee")?.dataset.fee || 0) : 0;
-  const when = document.getElementById("when") ? document.getElementById("when").value : "";
-  let msg = `Hello ROLAND HAIR SALON, I would like to ${MODE === "booking" ? "book" : "order"}:\n\n` + lines.join("\n");
-  if(MODE === "order" && total > 0){
-    msg += `\n\nSubtotal: ${money(total)}`;
-    if(isDelivery()) msg += `\nDelivery: ${money(delivery)}\nTotal: ${money(total + delivery)}\nI would like delivery.`;
-    else msg += `\nI will pick it up.`;
-  } else if(total > 0) {
-    msg += `\n\nTotal: ${money(total)}`;
-    if(when) msg += `\nPreferred day and time: ${when}`;
-  }
-  if(total === 0) msg += `\n\nPrices on request. Please tell me what each one costs.`;
+  let msg = "Hello ROLAND HAIR SALON, I would like to book:\n\n" + lines.join("\n") + (t ? `\n\nTotal: ${money(t)}` : "\n\nPrices on request. Please tell me what each one costs.");
+  if(when) msg += `\nPreferred day and time: ${when}`;
   if(custName) msg += `\nName: ${custName}`;
   if(note) msg += `\nNote: ${note}`;
-  msg += `\n\n(Sent from the demo page)`;
-  const url = SHOP_WHATSAPP
-    ? `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`
-    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  window.open(url, "_blank");
+  window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 render();
 </script>
